@@ -3,7 +3,7 @@ const WebSocket = require('ws')
 const fs = require('fs')
 const path = require('path')
 
-const port = process.env.PORT || 3000
+const port = process.env.PORT || 3003
 const votosPath = path.join(__dirname, 'votos.json')
 
 let votos = [0, 0, 0, 0]

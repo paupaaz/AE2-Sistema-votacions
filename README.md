@@ -28,6 +28,15 @@ sistema-votacions/
 
 ## Executar el projecte
 
+### Docker
+
+```bash
+docker compose up --build
+```
+
+- Frontend: `http://localhost:8081`
+- Backend WebSocket: `ws://localhost:3003`
+
 ### Backend
 
 ```bash
@@ -46,5 +55,5 @@ npm run dev
 
 ## Notes
 
-- El backend escolta al port 3000.
+- El backend escolta al port 3003.
 - El frontend s'executa amb Vite i es comunica amb el backend via WebSocket.

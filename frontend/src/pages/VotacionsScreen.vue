@@ -32,6 +32,8 @@ const store = useAppStore()
 const chartCanvas = ref(null)
 let chartInstance = null
 let websocket
+let reconnectTimer
+let isUnmounting = false
 
 onMounted(() => {
   if (!store.isLoggedIn) {
@@ -76,17 +78,27 @@ onMounted(() => {
     })
   }
 
-  // Connectar amb el servidor
-  websocket = new WebSocket('ws://localhost:3002')
+  connectWebSocket()
+})
 
-  websocket.onmessage = (evento) => {
+function connectWebSocket() {
+  const connection = new WebSocket('ws://localhost:3003')
+  websocket = connection
+
+  connection.onmessage = (evento) => {
     const dades = JSON.parse(evento.data)
 
     if (dades.tipo === 'votos') {
       store.setVotos(dades.votos)
     }
   }
-})
+
+  connection.onclose = () => {
+    if (!isUnmounting && websocket === connection) {
+      reconnectTimer = window.setTimeout(connectWebSocket, 1000)
+    }
+  }
+}
 
 // Actualitzar el grafico quan canviin els vots
 watch(
@@ -109,6 +121,9 @@ function votar(opcio) {
 }
 
 onUnmounted(() => {
+  isUnmounting = true
+  window.clearTimeout(reconnectTimer)
+
   if (websocket) {
     websocket.close()
   }
