@@ -53,6 +53,24 @@ npm install
 npm run dev
 ```
 
+## TODO DOCKER
+```
+docker compose up --build
+o
+docker compose up -d
+```
+
+## ELECTRON
+```
+docker compose up -d
+$env:ELECTRON_START_URL = "http://localhost:8081"
+npx electron .
+
+o 
+
+npm run electron
+```
+
 ## Notes
 
 - El backend escolta al port 3003.
